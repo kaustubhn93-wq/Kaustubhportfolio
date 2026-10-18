@@ -1,26 +1,232 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by the data-theme attribute set in the root layout. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcfbff;
+  --foreground: #16112e;
+  --muted: #f4f1ff;
+  --muted-foreground: #5d5878;
+  --card: #ffffff;
+  --border: #e9e4fa;
+  --accent: #7c3aed;
+  --accent-foreground: #ffffff;
+  --accent-soft: #f1ebff;
+  --pink: #ec4899;
+  --orange: #f97316;
+  --cyan: #06b6d4;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: #0b0817;
+  --foreground: #f1eeff;
+  --muted: #141027;
+  --muted-foreground: #a7a1c4;
+  --card: #120e24;
+  --border: #272042;
+  --accent: #a78bfa;
+  --accent-foreground: #0b0817;
+  --accent-soft: #221a42;
+  --pink: #f472b6;
+  --orange: #fb923c;
+  --cyan: #22d3ee;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-pink: var(--pink);
+  --color-orange: var(--orange);
+  --color-cyan: var(--cyan);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--pink);
+  color: #fff;
+}
+
+/* ── Brand gradients ───────────────────────────────────────── */
+
+/* Registered as a utility so variants like hover:bg-brand work. */
+@utility bg-brand {
+  background-image: linear-gradient(
+    120deg,
+    var(--accent),
+    var(--pink) 55%,
+    var(--orange)
+  );
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--pink),
+    var(--orange),
+    var(--pink),
+    var(--accent)
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s linear infinite;
+}
+
+/* Card with a gradient border that lights up on hover. */
+.gradient-card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(var(--border), var(--border)) border-box;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.gradient-card:hover {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg, var(--accent), var(--pink), var(--orange)) border-box;
+  box-shadow: 0 20px 50px -20px color-mix(in oklab, var(--pink) 40%, transparent);
+}
+
+/* Subtle dotted grid used behind the hero. */
+.bg-grid {
+  background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+
+@keyframes gradient-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-30px, 30px) scale(0.95);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(4px);
+  }
+}
+
+.animate-blob {
+  animation: blob 14s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+.animate-word-in {
+  animation: word-in 0.5s ease both;
+}
+
+/*
+ * Scroll-reveal animation. Content is only hidden when scripting is enabled,
+ * so the page stays fully readable without JavaScript.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

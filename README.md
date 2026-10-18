@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kaustubh Narkhede — Portfolio
 
-## Getting Started
+A vibrant, recruiter-focused developer portfolio built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS v4**.
 
-First, run the development server:
+## Features
+
+- Sections: Home, About, Skills, Experience, Projects (with a featured case study), Education, Contact
+- Statically generated case-study pages for every project (`/projects/[slug]`)
+- Filterable project grid
+- Light / dark theme that follows the system and remembers your choice, with no flash on load
+- Contact section with one-tap email, phone and CV download
+- Scroll-reveal animations that respect `prefers-reduced-motion`
+- SEO: metadata, Open Graph, `sitemap.xml` and `robots.txt`
+- Accessible: semantic HTML, skip link, keyboard-friendly navigation, ARIA labels
+- No UI dependencies; icons are inline SVGs
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customizing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**All content lives in [`src/data/portfolio.ts`](src/data/portfolio.ts).** Edit it to update:
 
-## Learn More
+| Export          | What it controls                                                     |
+| --------------- | -------------------------------------------------------------------- |
+| `siteConfig`    | Name, role, tagline, location, email, site URL, resume, avatar, socials |
+| `navItems`      | Navigation links (each `id` matches a section)                       |
+| `stats`         | Numbers shown under the hero                                         |
+| `about`         | About text, highlights, strengths and languages                     |
+| `skillGroups`   | Skill categories (plus `marqueeSkills` for the scrolling strip)      |
+| `experiences`   | Work history timeline                                                |
+| `education`     | Education list                                                       |
+| `projects`      | Project cards and their detail pages                                 |
 
-To learn more about Next.js, take a look at the following resources:
+Other things you may want to change:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Photo**: put an image in `public/` (e.g. `public/avatar.jpg`) and set `siteConfig.avatar = "/avatar.jpg"`.
+- **Project images**: each project has an illustrated cover (`art`, drawn in `src/components/projects/project-art.tsx`). To use a real screenshot instead, put it in `public/` and set `image: "/projects/bank.png"` on the project.
+- **Resume**: served from `public/Kaustubh_Narkhede_Resume.pdf`. Replace that file when your CV changes, or set `resumeUrl: undefined` to hide the buttons.
+- **Colors**: edit the CSS variables at the top of [`src/app/globals.css`](src/app/globals.css) (`--accent`, `--pink` and `--orange` form the brand gradient).
+- **Favicon / logo**: edit `src/app/icon.svg` (browser tab) and `src/app/apple-icon.png` (iOS home screen).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── layout.tsx              # Root layout, metadata, theme script
+│   ├── page.tsx                # Home page (composes sections)
+│   ├── projects/[slug]/        # Project detail pages
+│   ├── not-found.tsx, sitemap.ts, robots.ts
+│   └── globals.css             # Theme tokens & global styles
+├── components/
+│   ├── layout/                 # Navbar, Footer, ThemeToggle
+│   ├── sections/               # Hero, About, Skills, Experience, Projects, Contact
+│   ├── projects/               # ProjectCard, ProjectCover, ProjectGrid
+│   └── ui/                     # Button, Badge, Section, Reveal, Icons, SocialLinks
+├── data/portfolio.ts           # ← your content
+└── lib/                        # Types & helpers
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command         | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start the dev server     |
+| `npm run build` | Create a production build |
+| `npm start`     | Serve the production build |
+| `npm run lint`  | Lint the project         |
+
+## Deploying
+
+Deploy to [Vercel](https://vercel.com/new) or any Node.js host. Remember to set `siteConfig.url` to your domain.
