@@ -57,7 +57,7 @@ export function FeaturedProject({ project }: { project: Project }) {
           ))}
         </div>
 
-        <Link href={`/projects/${project.slug}`} className={`${buttonClasses()} mt-8`}>
+        <Link href={`/projects/${project.slug}`} prefetch className={`${buttonClasses()} mt-8`}>
           View case study
           <ArrowRightIcon className="size-4" />
         </Link>

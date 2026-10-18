@@ -372,12 +372,15 @@ function MatrimonyScene() {
 function CableScene() {
   const cx = 210;
   const cy = 214;
+  // Round trig results: Node and browsers can differ in the last float digit,
+  // which would make the server HTML and client render mismatch on hydration.
+  const round = (n: number) => Math.round(n * 100) / 100;
   const strands = (x: number, y: number) =>
     [
       [0, 0],
       ...Array.from({ length: 6 }, (_, i) => [
-        Math.cos((i * Math.PI) / 3) * 13,
-        Math.sin((i * Math.PI) / 3) * 13,
+        round(Math.cos((i * Math.PI) / 3) * 13),
+        round(Math.sin((i * Math.PI) / 3) * 13),
       ]),
     ].map(([dx, dy], i) => (
       <circle

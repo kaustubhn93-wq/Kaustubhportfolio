@@ -17,7 +17,11 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <h3 className="mt-3 font-display text-xl font-bold">
           {/* The stretched link makes the whole card clickable. */}
-          <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0">
+          <Link
+            href={`/projects/${project.slug}`}
+            prefetch
+            className="after:absolute after:inset-0"
+          >
             {project.title}
           </Link>
         </h3>
